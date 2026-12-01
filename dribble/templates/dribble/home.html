@@ -1,0 +1,135 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dribbble Clone</title>
+
+    <link rel="stylesheet" href="{% static 'dribble/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+        <h2 class="logo">dribbble<span>.</span></h2>
+
+        <div class="nav-links">
+            <a href="#inspiration">Inspiration</a>
+            <a href="#work">Find Work</a>
+            <a href="#learn">Learn Design</a>
+            <a href="#pro">Go Pro</a>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="#signin">Sign In</a>
+            <a href="#signup" class="signup">Sign Up</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero" id="inspiration">
+
+        <h1>Discover the World's<br>
+            Top Designers & Creative Work
+        </h1>
+
+        <p>
+            Explore inspiring designs and creative ideas
+            from talented designers around the world.
+        </p>
+
+        <div class="search-box">
+            <input type="text"
+                   placeholder="Search for inspiration...">
+
+            <button type="button">Search</button>
+        </div>
+
+        <div class="categories">
+            <span>Web Design</span>
+            <span>Mobile App</span>
+            <span>UI/UX</span>
+            <span>Illustration</span>
+            <span>Branding</span>
+        </div>
+
+    </section>
+
+
+    <!-- Design Gallery -->
+
+    <section class="gallery" id="work">
+
+        <h2>Explore Inspiring Designs</h2>
+
+        <div class="design-container">
+
+            {% for design in designs %}
+
+            <div class="design-card">
+
+                <img src="{{ design.image }}"
+                     alt="{{ design.title }}">
+
+                <div class="design-info">
+
+                    <div>
+                        <h3>{{ design.title }}</h3>
+                        <p>{{ design.designer }}</p>
+                    </div>
+
+                    <span>♥ {{ design.likes }}</span>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- Join Section -->
+
+    <section class="join-section" id="learn">
+
+        <h1>Find Your Next Design Inspiration</h1>
+
+        <p>
+            Join a creative community and discover
+            amazing design ideas.
+        </p>
+
+        <a href="#signup" class="join-btn">Join Dribbble</a>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h2>dribbble.</h2>
+
+        <p>Designed and Developed by Pavithran C</p>
+
+        <p>Register Number: 26017978</p>
+
+        <p>© 2026 Dribbble Clone. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>
